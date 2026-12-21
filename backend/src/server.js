@@ -2,6 +2,9 @@ import express from "express";
 import cors from "cors";
 import "dotenv/config";
 import pool from "./config/db.js";
+import livrosRoutes from "./routes/livros.routes.js";
+import clientesRoutes from "./routes/clientes.routes.js";
+import pedidosRoutes from "./routes/pedidos.routes.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,6 +31,11 @@ app.get("/health", async (req, res) => {
     });
   }
 });
+
+// Rotas da API
+app.use("/livros", livrosRoutes);
+app.use("/clientes", clientesRoutes);
+app.use("/pedidos", pedidosRoutes);
 
 app.listen(PORT, () => {
   // listen pede ao SO para abrir e escutar a porta TCP
